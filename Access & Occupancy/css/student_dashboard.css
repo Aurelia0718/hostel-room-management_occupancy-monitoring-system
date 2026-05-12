@@ -1,0 +1,384 @@
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f7fa;
+    margin: 0;
+}
+
+header {
+    background: #1a2e5c;
+    color: white;
+    padding: 20px;
+    text-align: center;
+    font-size: 1.2rem;
+}
+
+.container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    padding: 20px;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0px 3px 6px rgba(0, 0, 0, 0.1);
+}
+
+.card h3 {
+    margin-top: 0;
+    color: #1a2e5c;
+}
+
+button {
+    background: #28a745;
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #218838;
+}
+
+/* Room access page */
+.access-control-btn {
+    background-color: #007bff;
+    color: white;
+    padding: 15px 30px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 20px auto;
+    transition: background 0.3s ease;
+}
+
+.access-control-btn:hover {
+    background-color: #0056b3;
+}
+
+.access-control-btn ion-icon {
+    font-size: 1.5rem;
+}
+
+.status-indicator {
+    display: inline-block;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background-color: #ccc;
+    margin-right: 5px;
+}
+
+.status-locked {
+    background-color: #28a745;
+}
+
+.status-unlocked {
+    background-color: #dc3545;
+}
+
+/* Occupancy page */
+.occupancy-badge {
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    font-weight: bold;
+}
+
+.badge-occupied {
+    background-color: #fee2e2;
+    color: #dc2626;
+}
+
+/* Red tint */
+
+.badge-vacant {
+    background-color: #dcfce7;
+    color: #16a34a;
+}
+
+/* Green tint */
+
+.roommate-list {
+    list-style: none;
+    padding: 0;
+}
+
+.roommate-item {
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    border-bottom: 1px solid #eee;
+}
+
+.roommate-avatar {
+    width: 40px;
+    height: 40px;
+    background-color: #e2e8f0;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 15px;
+    font-size: 1.2rem;
+}
+
+/* Notifications page */
+.notification-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.notification-item {
+    display: flex;
+    align-items: flex-start;
+    padding: 15px;
+    border-left: 5px solid #ccc;
+    background: #fff;
+    border-radius: 4px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.type-info {
+    border-left-color: #3b82f6;
+}
+
+/* Blue */
+.type-warning {
+    border-left-color: #f59e0b;
+}
+
+/* Orange */
+.type-danger {
+    border-left-color: #ef4444;
+}
+
+/* Red */
+
+.notif-icon {
+    font-size: 1.5rem;
+    margin-right: 15px;
+    color: #555;
+}
+
+.notif-content h4 {
+    margin: 0 0 5px 0;
+    color: #333;
+}
+
+.notif-content p {
+    margin: 0;
+    color: #666;
+    font-size: 0.95rem;
+}
+
+.notif-time {
+    font-size: 0.8rem;
+    color: #999;
+    margin-top: 5px;
+    display: block;
+}
+
+.mark-read-btn {
+    float: right;
+    background: none;
+    border: none;
+    color: #1a2e5c;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+/* Access history page */
+/* Page specific styles to ensure consistency and table layout */
+.history-container {
+    display: block;
+    /* Override grid from container class if needed, or use a specific class */
+    padding: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.card.full-width {
+    grid-column: 1 / -1;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+table.access-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+table.access-table th,
+table.access-table td {
+    text-align: left;
+    padding: 12px;
+    border-bottom: 1px solid #eee;
+}
+
+table.access-table th {
+    background-color: #f8f9fa;
+    color: #1a2e5c;
+    font-weight: 600;
+}
+
+table.access-table tr:hover {
+    background-color: #f5f5f5;
+}
+
+.status-granted {
+    color: green;
+    font-weight: bold;
+}
+
+.status-denied {
+    color: red;
+    font-weight: bold;
+}
+
+/* Payments page */
+.payment-wrapper {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.payment-container {
+    width: 100%;
+    max-width: 550px;
+    /* Increased from 600px */
+}
+
+.payment-card {
+    background: white;
+    padding: 40px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.payment-card p {
+    color: #666;
+    margin-bottom: 25px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #333;
+    white-space: nowrap;
+    /* Prevent label wrapping */
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    box-sizing: border-box;
+    font-size: 1rem;
+}
+
+.btn-pay {
+    background: #1a2e5c;
+    color: white;
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 6px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.btn-pay:hover {
+    background: #0f1d3e;
+}
+
+.payment-methods {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 10px;
+}
+
+.method-badge {
+    flex: 1;
+    border: 2px solid #eee;
+    border-radius: 6px;
+    padding: 10px;
+    text-align: center;
+    cursor: pointer;
+    font-weight: bold;
+    color: #555;
+}
+
+.method-badge.selected {
+    border-color: #1a2e5c;
+    background: #f0f4ff;
+    color: #1a2e5c;
+}
+
+/* Processing Overlay */
+.processing-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.9);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+    display: none;
+}
+
+.spinner {
+    width: 50px;
+    height: 50px;
+    border: 5px solid #f3f3f3;
+    border-top: 5px solid #1a2e5c;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-bottom: 20px;
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+.success-message {
+    text-align: center;
+    color: #28a745;
+    display: none;
+}
+
+.success-icon {
+    font-size: 4rem;
+    margin-bottom: 15px;
+}

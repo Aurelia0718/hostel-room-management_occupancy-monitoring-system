@@ -1,0 +1,689 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f7fa;
+    margin: 0;
+}
+
+header {
+    background: #1a2e5c;
+    color: white;
+    padding: 15px;
+    text-align: center;
+}
+
+.container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 20px;
+    padding: 20px;
+}
+
+.full-width {
+    grid-column: 1 / -1;
+    width: 100%;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0px 3px 6px rgba(0, 0, 0, 0.1);
+}
+
+.card h3 {
+    margin-top: 0;
+    color: #1a2e5c;
+}
+
+button {
+    background: #007bff;
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #0056b3;
+}
+
+/* Admin dashboard
+ .dashboard-stat { 
+    font-size: 2.5rem; 
+    font-weight: bold; 
+    color: #1a2e5c; 
+    margin: 10px 0; 
+}
+
+.stat-label { 
+    font-size: 1rem; 
+    color: #666; 
+}
+
+.alert-badge { 
+    background: #dc3545; 
+    color: white; 
+    padding: 2px 8px; 
+    border-radius: 10px; 
+    font-size: 0.8rem; 
+    margin-left: 5px; 
+}
+
+.btn-simulate {
+          margin-top: 10px;
+          background: #e74c3c;
+          color: white;
+          border: none;
+          padding: 8px 15px;
+          border-radius: 4px;
+          cursor: pointer;
+      }
+      
+.btn-simulate:hover {  
+    background: #c0392b; 
+} */
+
+/* Access Control page */
+.setting-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.toggle-switch {
+    position: relative;
+    display: inline-block;
+    width: 50px;
+    height: 24px;
+}
+
+.toggle-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc;
+    transition: .4s;
+    border-radius: 24px;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 16px;
+    width: 16px;
+    left: 4px;
+    bottom: 4px;
+    background-color: white;
+    transition: .4s;
+    border-radius: 50%;
+}
+
+input:checked+.slider {
+    background-color: #1a2e5c;
+}
+
+input:checked+.slider:before {
+    transform: translateX(26px);
+}
+
+/* Access Logs page */
+.status-granted { 
+    color: green; 
+    font-weight: bold; 
+}
+
+.status-denied { 
+    color: orange; 
+    font-weight: bold; 
+}
+
+.status-intrusion { 
+    color: red; 
+    font-weight: bold; 
+}
+
+.status-revoked { 
+    color: #ff6b6b; 
+    font-weight: bold; 
+}
+
+.status-error { 
+    color: gray; 
+    font-style: italic; 
+}
+
+/* Reports page */
+.report-card {
+    margin-bottom: 20px;
+    padding: 20px;
+}
+
+.export-btn {
+    border: none;
+    padding: 8px 15px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    color: white;
+    margin-right: 10px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.btn-pdf {
+    background-color: #dc3545;
+    color: white;
+}
+
+.btn-excel {
+    background-color: #28a745;
+    color: white;
+}
+
+.btn-print {
+    background-color: #6c757d;
+    color: white;
+}
+
+/* Monthly Overview section */
+.monthly-overview-section {
+    margin-bottom: 30px;
+}
+
+.monthly-overview-section h3 {
+    margin-bottom: 15px;
+    font-size: 1.2rem;
+    color: #333;
+}
+
+.report-stats {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    flex: 1;
+    background: #fff;
+    padding: 25px 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    text-align: center;
+    border-top: 4px solid #1a2e5c;
+    transition: transform 0.2s;
+}
+
+.stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+}
+
+.stat-num { 
+    font-size: 2.5rem; 
+    font-weight: bold; 
+    color: #1a2e5c;
+    margin: 10px 0; 
+}
+
+.stat-label { 
+    color: #666; 
+    font-size: 0.85rem; 
+    text-transform: uppercase; 
+    letter-spacing: 1px; 
+    font-weight: 500;
+}
+
+.generate-section {
+    background: #fff;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.generate-section h3 {
+    margin-top: 0;
+    margin-bottom: 10px;
+    font-size: 1.2rem;
+    color: #333;
+}
+
+.generate-section > p {
+    margin-bottom: 25px;
+}
+
+.report-type {
+    border: 1px solid #e0e0e0;
+    padding: 20px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    background: #fafafa;
+}
+
+.report-type:hover { 
+    background: #f0f4ff; 
+    border-color: #1a2e5c;
+}
+
+.report-type h4 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 8px 0;
+    color: #333;
+    font-size: 1rem;
+}
+
+.report-type h4 ion-icon {
+    color: #1a2e5c;
+    font-size: 1.2rem;
+}
+
+.report-type p {
+    margin: 0 0 15px 0;
+    color: #666;
+    font-size: 0.9rem;
+}
+
+.export-btn {
+    border: none;
+    padding: 8px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    margin-right: 8px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: opacity 0.2s;
+}
+
+.export-btn:hover {
+    opacity: 0.9;
+}
+
+/* Room Management page */
+.room-table-container {
+    background: white;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    overflow-x: auto;
+    grid-column: 1 / -1;
+    width: 100%;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    min-width: 600px;
+    /* Ensure scrolling on small screens */
+}
+
+th,
+td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+th {
+    background-color: #f8f9fa;
+    font-weight: bold;
+    color: #333;
+}
+
+tr:hover {
+    background-color: #f1f3f5;
+}
+
+.status-available {
+    color: #28a745;
+    font-weight: bold;
+}
+
+.status-occupied {
+    color: #dc3545;
+    font-weight: bold;
+}
+
+.status-maintenance {
+    color: #ffc107;
+    font-weight: bold;
+}
+
+/* Student Management page */
+.toolbar {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.btn-add {
+    background: #1a2e5c;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.actions-cell button {
+    margin: 0 2px;
+    padding: 5px 10px;
+    cursor: pointer;
+    border: none;
+    border-radius: 3px;
+    color: white;
+}
+
+.btn-edit {
+    background: #ffc107;
+    color: #333 !important;
+}
+
+.btn-delete {
+    background: #dc3545;
+}
+
+.student-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.student-card {
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    position: relative;
+    border-left: 5px solid #1a2e5c;
+}
+
+.student-card h3 {
+    margin: 0 0 5px 0;
+    color: #1a2e5c;
+}
+
+.student-id {
+    font-size: 0.85rem;
+    color: #666;
+    margin-bottom: 10px;
+    display: inline-block;
+    background: #f1f1f1;
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+
+.student-detail {
+    margin: 5px 0;
+    color: #444;
+    font-size: 0.95rem;
+}
+
+.card-actions {
+    margin-top: 15px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.card-actions button {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 4px;
+    background: #e9ecef;
+    cursor: pointer;
+    font-size: 0.9rem;
+}
+
+.card-actions button:hover {
+    background: #d3d6d9;
+}
+
+.btn-edit-card {
+    color: #856404;
+}
+
+.btn-delete-card {
+    color: #721c24;
+}
+
+/* Modal Styles */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+    display: none;
+    /* Hidden by default */
+}
+
+.modal-overlay.active {
+    display: flex;
+}
+
+.modal-content {
+    background: white;
+    padding: 30px;
+    border-radius: 8px;
+    width: 500px;
+    max-width: 90%;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.modal-header h2 {
+    margin: 0;
+    color: #1a2e5c;
+}
+
+.close-modal {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: #1a2e5c;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.form-group input, .form-group select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+.form-actions {
+    margin-top: 20px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.btn-save {
+    background: #1a2e5c;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.btn-cancel {
+    background: #6c757d;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.auto-assign-notice {
+          font-size: 0.85rem;
+          color: #0c5460;
+          background-color: #d1ecf1;
+          border-color: #bee5eb;
+          padding: 10px;
+          border-radius: 4px;
+          margin-bottom: 15px;
+      }
+
+/* RFID Management page */
+.rfid-active { 
+    color: green; 
+    font-weight: bold; 
+}
+
+.rfid-inactive { 
+    color: red; 
+    font-style: italic; 
+}
+
+.action-btn {
+          padding: 5px 10px;
+          border: none;
+          border-radius: 4px;
+          cursor: pointer;
+          margin-right: 5px;
+      }
+.btn-revoke { 
+    background: #dc3545; 
+    color: white; 
+}
+
+.btn-update { 
+    background: #007bff; 
+    color: white; 
+}
+
+/* Payment approvals page */
+.btn-approve {
+        background-color: #28a745;
+        color: white;
+        border: none;
+        padding: 6px 12px;
+        border-radius: 4px;
+        cursor: pointer;
+        margin-right: 5px;
+}
+
+.btn-reject {
+        background-color: #dc3545;
+        color: white;
+        border: none;
+        padding: 6px 12px;
+        border-radius: 4px;
+        cursor: pointer;
+}
+
+.btn-approve:hover { 
+    background-color: #218838; 
+}
+
+.btn-reject:hover { 
+    background-color: #c82333; 
+}
+
+.status-pending { 
+    color: #856404; 
+    background-color: #fff3cd; 
+}
+
+.status-approved { 
+    color: #155724; 
+    background-color: #d4edda; 
+}
+
+.status-rejected { 
+    color: #721c24; 
+    background-color: #f8d7da; 
+}
+    
+    /* Proof Modal Styles */
+.proof-modal-overlay {
+      position: fixed; 
+      top: 0; 
+      left: 0; 
+      width: 100%; 
+      height: 100%;
+      background: rgba(0,0,0,0.8); 
+      display: none; 
+      justify-content: center; 
+      align-items: center; 
+      z-index: 10000;
+      padding: 20px; 
+      box-sizing: border-box;
+}
+.proof-modal-content {
+      background: white; 
+      padding: 20px; 
+      border-radius: 8px; 
+      max-width: 90%; 
+      max-height: 90%; 
+      overflow: auto;
+      text-align: center; 
+      position: relative;
+}
+
+.proof-modal-content img {
+        max-width: 100%; 
+        max-height: 70vh; 
+        display: block; 
+        margin: 0 auto 15px auto;
+}
+
+.close-modal {
+        background: #dc3545; 
+        color: white; 
+        border: none; 
+        padding: 8px 16px; 
+        border-radius: 4px; 
+        cursor: pointer;
+}
