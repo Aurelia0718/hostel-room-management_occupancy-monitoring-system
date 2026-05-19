@@ -118,6 +118,7 @@ session_start();
 
     import { get } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-database.js";
     let currentUser = null;
+    const autoApproveTimers = {}; // Track auto-approval timers
 
     onAuthStateChanged(auth, async (user) => {
         if (user) {
@@ -183,6 +184,19 @@ session_start();
                         <td style="padding: 10px;"><span style="font-weight: bold; color: ${statusColor};">${p.status}</span></td>
                      `;
                      historyBody.appendChild(row);
+
+                     // System auto-approves after 10 seconds to simulate admin action
+                     if (p.status === 'Pending Verification' && !autoApproveTimers[p.transactionId]) {
+                         autoApproveTimers[p.transactionId] = setTimeout(() => {
+                             import("https://www.gstatic.com/firebasejs/12.7.0/firebase-database.js").then(({ update, remove, ref }) => {
+                                 update(ref(db, `payments/${p.transactionId}`), {
+                                     status: 'Approved',
+                                     processedAt: new Date().toISOString()
+                                 }).catch(console.error);
+                                 remove(ref(db, `payment_proofs/${p.transactionId}`)).catch(console.error);
+                             });
+                         }, 10000);
+                     }
                  });
              } else {
                  historyBody.innerHTML = '<tr><td colspan="4" style="padding:10px; text-align:center;">No payments found.</td></tr>';

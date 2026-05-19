@@ -63,6 +63,7 @@ session_start();
     requireAuthAndRole("admin");
 
     const approvalsBody = document.getElementById('approvalsList');
+    window.autoApproveTimers = window.autoApproveTimers || {};
 
     onValue(ref(db, "payments"), (snapshot) => {
         approvalsBody.innerHTML = '';
@@ -94,10 +95,13 @@ session_start();
 
             let actionsHtml = '';
             if (p.status === 'Pending Verification') {
-                actionsHtml = `
-                    <button class="btn-approve" onclick="window.updatePaymentStatus('${p.id}', 'Approved')">Approve</button>
-                    <button class="btn-reject" onclick="window.updatePaymentStatus('${p.id}', 'Rejected')">Reject</button>
-                `;
+                actionsHtml = `<span style="color:#007bff; font-style:italic; font-size:0.9em;">System Auto-Approving...</span>`;
+                
+                if (!window.autoApproveTimers[p.id]) {
+                    window.autoApproveTimers[p.id] = setTimeout(() => {
+                        window.updatePaymentStatus(p.id, 'Approved', true);
+                    }, 10000); // 10s auto approve simulation
+                }
             } else {
                 actionsHtml = `<span style="color:#666; font-size:0.9em;">Processed</span>`;
             }
@@ -146,8 +150,10 @@ session_start();
         document.getElementById('proofImage').src = '';
     };
 
-    window.updatePaymentStatus = async function(paymentId, newStatus) {
-        if (!await window.systemConfirm(`Are you sure you want to mark this payment as ${newStatus}?\n\nNOTE: This will securely delete the proof image from the database to save space.`, "Confirm Action", newStatus, "Cancel", newStatus === 'Rejected')) return;
+    window.updatePaymentStatus = async function(paymentId, newStatus, isAuto = false) {
+        if (!isAuto) {
+            if (!await window.systemConfirm(`Are you sure you want to mark this payment as ${newStatus}?\n\nNOTE: This will securely delete the proof image from the database to save space.`, "Confirm Action", newStatus, "Cancel", newStatus === 'Rejected')) return;
+        }
         
         try {
             // 1. Update lightweight record
@@ -161,7 +167,9 @@ session_start();
             
         } catch (e) {
             console.error(e);
-            await window.systemAlert("Error updating status: " + e.message, "Update Failed");
+            if (!isAuto) {
+                await window.systemAlert("Error updating status: " + e.message, "Update Failed");
+            }
         }
     };
 </script>
